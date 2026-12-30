@@ -1,5 +1,7 @@
 # Blep!
 
+Play it at https://tomhuhges.github.io/blep/
+
 A match-three puzzle game in plain JavaScript and canvas. No build step: serve the folder and open `index.html`.
 
 - `logic.js`: rules and levels
