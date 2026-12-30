@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Blep!</title>
+<meta name="description" content="A match-three puzzle game starring a very expressive French bulldog.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Blep!">
+<meta property="og:description" content="A match-three puzzle game starring a very expressive French bulldog.">
+<meta property="og:image" content="https://tomhuhges.github.io/blep/preview.jpg">
+<meta property="og:url" content="https://tomhuhges.github.io/blep/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<meta name="apple-mobile-web-app-title" content="Blep!">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#f7c81e">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <section id="home">
+    <h1>Blep!</h1>
+    <p class="starring"><label for="dog-name">Starring</label> <input id="dog-name" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="pet’s name"></p>
+    <img class="hero" id="hero" alt="Your cartoon pet sitting in a jumper">
+    <button id="change" class="pill">Change pet</button>
+    <div class="home-foot">
+      <button id="play" class="big">Play</button>
+      <nav id="levels" aria-label="Choose a level"></nav>
+    </div>
+  </section>
+
+  <section id="game" hidden>
+    <header>
+      <button id="back" class="round" aria-label="Back to levels"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <p id="says" role="status"></p>
+      <button id="sound" class="round" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path class="f" d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="on" d="M15.5 9a4.5 4.5 0 010 6M18 6.5a8 8 0 010 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+    </header>
+    <div id="scene">
+      <div class="card"><b id="moves">0</b><span>moves</span></div>
+      <img id="mascot" alt="">
+      <div class="card" id="goals" aria-label="Goals"></div>
+    </div>
+    <div id="board" tabindex="0" role="application" aria-label="Game board. Use the arrow keys to move, and Enter then an arrow key to swap."></div>
+  </section>
+
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <section id="maker" hidden role="dialog" aria-modal="true" aria-labelledby="maker-title">
+    <div class="maker-top"><img id="m-blep" alt=""><img id="m-side" alt=""><img id="m-happy" alt=""><img id="m-shock" alt=""></div>
+    <div class="maker-body">
+      <h2 id="maker-title">Make your pet</h2>
+      <div id="photo-part">
+        <label class="big file" for="photos" id="photos-label">Choose photos</label>
+        <input type="file" id="photos" accept="image/jpeg,image/png,image/webp" multiple>
+        <p id="photo-say" role="status">Pick one to four photos. Claude looks at them to describe your pet, and the page doesn’t keep them.</p>
+      </div>
+      <h3 id="samples-title">Or pick one of these (the first is AI-drawn)</h3>
+      <div id="samples"></div>
+      <h3 id="tweak-title">Then change anything</h3>
+      <div id="tweaks"></div>
+    </div>
+    <div class="maker-foot"><button id="maker-done" class="big">Use this pet</button></div>
+  </section>
+
+  <section id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="panel">
+      <img id="sheet-dog" alt="">
+      <div id="stars" aria-hidden="true"></div>
+      <h2 id="sheet-title"></h2>
+      <p id="sheet-text"></p>
+      <button id="sheet-main" class="big"></button>
+      <button id="sheet-other" class="plain"></button>
+    </div>
+  </section>
+</main>
+<script src="logic.js"></script>
+<script src="sound.js"></script>
+<script src="cartoon.js"></script>
+<script src="game.js"></script>
+<script src="maker.js"></script>
+</body>
+</html>
